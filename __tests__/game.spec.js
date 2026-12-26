@@ -11,5 +11,8 @@ describe("game of life", () => {
     test("live cell with no neighbours should return 0", () => {
       expect(isAlive(1, 0)).toEqual(0);
     });
+    test("live cell with 2 neighbours should return 1", () => {
+      expect(isAlive(1, 2)).toEqual(1);
+    });
   });
 });
