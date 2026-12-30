@@ -1,4 +1,4 @@
-const { isAlive, generate, regenerate } = require("../game");
+const { isAlive, generate, regenerate, countNeighbours } = require("../game");
 
 describe("game of life", () => {
   describe("isAlive algorithm", () => {
@@ -20,6 +20,15 @@ describe("game of life", () => {
     test("should create an array of x * x", () => {
       expect(generate(1)).toEqual([0]);
       expect(generate(2)).toEqual([0, 0, 0, 0]);
+    });
+  });
+
+  describe("countNeighbours", () => {
+    test("should count 1 for an array of one", () => {
+      expect(countNeighbours([1], 0)).toEqual(0);
+    });
+    test("should count 2 neighbours", () => {
+      expect(countNeighbours([1, 1, 1, 0], 0)).toEqual(2);
     });
   });
 
